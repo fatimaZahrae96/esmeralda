@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esmeralda ❤️ FJ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --baby-blue: #a2d2ff;
+  --burgundy: #800020;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: black;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* 🌌 Starry Background */
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+section {
+  padding: 70px 20px;
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(36px, 6vw, 60px);
+  color: var(--baby-blue);
+}
+
+button, input {
+  padding: 12px 25px;
+  border-radius: 30px;
+  border: none;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+button {
+  background: var(--burgundy);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+input {
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+/* 💌 Letter */
+.letter {
+  max-width: 700px;
+  margin: auto;
+  font-size: 20px;
+  line-height: 1.6;
+  min-height: 120px;
+  border-right: 2px solid white;
+  white-space: pre-line;
+}
+
+/* 📸 Gallery */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.gallery img {
+  width: 250px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* ⏳ Counter */
+.counter {
+  font-size: 20px;
+  margin-top: 10px;
+  color: var(--baby-blue);
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- 🔐 Password Screen -->
+<section id="loginSection">
+  <h1>Only For Esmeralda 💙</h1>
+  <p>Enter our special date to unlock</p>
+  <input type="password" id="passwordInput" placeholder="MMDDYYYY">
+  <br>
+  <button onclick="checkPassword()">Unlock 💌</button>
+</section>
+
+<!-- 💙 Main Content -->
+<div id="mainContent" class="hidden">
+
+<section>
+  <h1>Esmeralda 💙 FJ</h1>
+  <p>Forever since 08/08/2024</p>
+  <div class="counter" id="loveCounter"></div>
+</section>
+
+<section>
+  <h2>My Letter To You 💌</h2>
+  <div class="letter" id="typedLetter"></div>
+</section>
+
+<section>
+  <h2>Our Memories 📸</h2>
+  <div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+    <img src="photo4.jpg">
+  </div>
+</section>
+
+</div>
+
+<script>
+
+/* 🌌 Create Stars */
+for (let i = 0; i < 150; i++) {
+  let star = document.createElement("div");
+  star.className = "star";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.getElementById("stars").appendChild(star);
+}
+
+/* 🔐 Password */
+function checkPassword() {
+  const input = document.getElementById("passwordInput").value;
+  if (input === "08082024") {
+    document.getElementById("loginSection").style.display = "none";
+    document.getElementById("mainContent").classList.remove("hidden");
+    startTyping();
+  } else {
+    alert("Hint: The day we became forever 💙");
+  }
+}
+
+/* 💌 Typing Letter */
+const letterText = 
+`Esmeralda,
+
+Since 08/08/2024, my life has been different.
+Better. Brighter. Softer.
+
+Your baby blue heart brings peace to my burgundy soul.
+You are my calm, my happiness, my home.
+
+No matter what happens,
+I choose you.
+Again and again.
+Forever.
+
+— FJ 💙`;
+
+let index = 0;
+
+function startTyping() {
+  const letterElement = document.getElementById("typedLetter");
+  function type() {
+    if (index < letterText.length) {
+      letterElement.innerHTML += letterText.charAt(index);
+      index++;
+      setTimeout(type, 40);
+    }
+  }
+  type();
+}
+
+/* ⏳ Love Counter */
+function updateCounter() {
+  const startDate = new Date("2024-08-08T00:00:00");
+  const now = new Date();
+  const diff = now - startDate;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+  document.getElementById("loveCounter").innerHTML =
+    days + " days " + hours + " hours " + minutes + " minutes together 💙";
+}
+
+setInterval(updateCounter, 1000);
+updateCounter();
+
+</script>
+
+</body>
+</html>
